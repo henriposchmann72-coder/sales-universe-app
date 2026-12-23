@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'">
+<title>Sales Universe</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <nav class="seite">
+    <div class="marke"><span class="zeichen"></span>Sales Universe</div>
+    <button class="nav" data-gruppe="ueben">Lernen</button>
+    <button class="nav" data-gruppe="universum">Universum</button>
+    <button class="nav" data-gruppe="wissen">Wissen</button>
+    <button class="nav" data-gruppe="baum">Sales Baum<span class="zahl" id="eingangZahl"></span></button>
+    <button class="nav" data-gruppe="profil">Profil</button>
+    <div class="navunten">
+      <button class="nav klein" data-gruppe="einstellungen">Optionen</button>
+      <button class="nav klein" data-gruppe="hilfe">So geht's</button>
+    </div>
+    <div class="unten klein leise" id="fuss"></div>
+  </nav>
+  <div class="inhalt">
+    <div class="leiste">
+      <input id="suche" type="text" placeholder="Suche nach Einwänden oder Stichworten …" autocomplete="off" spellcheck="false">
+      <span class="platz"></span>
+      <button id="neu" class="haupt">+ Neuer Einwand</button>
+    </div>
+    <div class="unterleiste" id="unterleiste" hidden></div>
+    <div class="flaeche" id="flaeche"></div>
+  </div>
+</div>
+<script src="i18n-en.js"></script>
+<script src="abfrage.js"></script>
+<script src="gemeinsam.js"></script>
+<script src="haupt.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-neu/
+src/stand.json
+dist-mac-probe/
+*.dmg
+alte-versionen
+build-widget

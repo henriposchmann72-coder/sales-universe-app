@@ -1,0 +1,76 @@
+{
+  "name": "sales-universe",
+  "version": "2.3.0",
+  "description": "A desktop app for practicing sales conversations, learning sales methods and using AI-assisted sales tools.",
+  "main": "main.js",
+  "private": false,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "build:portable": "node scripts/stempel.js && electron-builder --win portable --x64",
+    "build:mac": "node scripts/stempel.js && electron-builder --mac dmg",
+    "mcp": "node mcp/server.js"
+  },
+  "build": {
+    "appId": "local.salesguide.app",
+    "productName": "Sales Universe",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "SalesUniverse.exe",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "SalesUniverse.exe"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.business",
+      "protocols": [
+        {
+          "name": "Sales Universe",
+          "schemes": [
+            "salesguide"
+          ]
+        }
+      ]
+    },
+    "icon": "renderer/icon.png",
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    }
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.0.0",
+    "yaml": "^2.4.0"
+  },
+  "devDependencies": {
+    "@electron/fuses": "^1.8.0",
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "electron": "^44.9.3",
+    "electron-builder": "^26.17.0",
+    "zod": "^4.6.6"
+  }
+}
